@@ -1,0 +1,1754 @@
+/* =========================================
+   ICE CREAM BIRTHDAY REVEAL
+========================================= */
+
+.icecream-reveal {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(255, 142, 203, 0.13),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 15% 80%,
+      rgba(156, 117, 255, 0.11),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 20%,
+      rgba(120, 190, 255, 0.07),
+      transparent 25%
+    ),
+    linear-gradient(
+      145deg,
+      #100812,
+      #1b0d20 48%,
+      #08050d
+    );
+
+  color: white;
+}
+
+
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+.icecream-glow {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(100px);
+
+  pointer-events: none;
+}
+
+.icecream-glow-one {
+  width: 350px;
+  height: 350px;
+
+  left: -140px;
+  bottom: -100px;
+
+  background: rgba(255, 117, 193, 0.1);
+
+  animation: iceGlowOne 10s ease-in-out infinite;
+}
+
+.icecream-glow-two {
+  width: 300px;
+  height: 300px;
+
+  right: -100px;
+  top: -120px;
+
+  background: rgba(164, 126, 255, 0.1);
+
+  animation: iceGlowTwo 12s ease-in-out infinite;
+}
+
+@keyframes iceGlowOne {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(80px, -60px);
+  }
+}
+
+@keyframes iceGlowTwo {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-70px, 70px);
+  }
+}
+
+
+/* =========================================
+   STARS
+========================================= */
+
+.icecream-stars {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.icecream-stars span {
+  position: absolute;
+
+  width: 2px;
+  height: 2px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.6);
+
+  animation:
+    iceStar 4s ease-in-out infinite;
+}
+
+@keyframes iceStar {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+
+/* =========================================
+   FLOATING DECORATIONS
+========================================= */
+
+.floating-sweets {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.sweet {
+  position: absolute;
+
+  opacity: 0.3;
+
+  font-size: 18px;
+
+  animation:
+    sweetFloat 7s ease-in-out infinite;
+}
+
+.sweet-one {
+  top: 17%;
+  left: 12%;
+}
+
+.sweet-two {
+  top: 24%;
+  right: 16%;
+
+  animation-delay: 1s;
+}
+
+.sweet-three {
+  bottom: 25%;
+  left: 17%;
+
+  animation-delay: 2s;
+}
+
+.sweet-four {
+  top: 67%;
+  right: 11%;
+
+  animation-delay: 3s;
+}
+
+.sweet-five {
+  top: 43%;
+  left: 7%;
+
+  animation-delay: 1.5s;
+}
+
+.sweet-six {
+  bottom: 17%;
+  right: 23%;
+
+  animation-delay: 2.5s;
+}
+
+@keyframes sweetFloat {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(0deg);
+
+    opacity: 0.2;
+  }
+
+  50% {
+    transform:
+      translateY(-18px)
+      rotate(8deg);
+
+    opacity: 0.5;
+  }
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.icecream-content {
+  position: relative;
+
+  z-index: 10;
+
+  width: min(900px, 94vw);
+
+  height: 100vh;
+
+  min-height: 0;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  padding:
+    30px
+    20px
+    55px;
+}
+
+.icecream-stage {
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: visible;
+}
+
+
+/* =========================================
+   CUSTOM ICE CREAM
+========================================= */
+
+.css-icecream {
+  position: relative;
+
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  width: 80px;
+  height: 115px;
+
+  line-height: 1;
+
+  overflow: visible;
+}
+
+.ice-glow {
+  position: absolute;
+
+  left: 50%;
+  top: 24px;
+
+  width: 72%;
+  height: 62%;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 192, 224, 0.7),
+      rgba(255, 138, 201, 0.18) 55%,
+      transparent 72%
+    );
+
+  filter: blur(13px);
+
+  z-index: 0;
+}
+
+.ice-scoop {
+  position: absolute;
+
+  left: 50%;
+  top: 8px;
+
+  width: 68px;
+  height: 67px;
+
+  transform: translateX(-50%);
+
+  border-radius:
+    50%
+    50%
+    46%
+    46%;
+
+  background:
+    radial-gradient(
+      circle at 32% 22%,
+      #fff7fc 0 8%,
+      transparent 20%
+    ),
+    linear-gradient(
+      145deg,
+      #fff2fa,
+      #ffd4e9 45%,
+      #f7a8cd
+    );
+
+  box-shadow:
+    inset -7px -9px 13px rgba(205, 100, 153, 0.18),
+    inset 7px 5px 13px rgba(255, 255, 255, 0.65),
+    0 10px 24px rgba(255, 117, 190, 0.28);
+
+  z-index: 2;
+}
+
+.ice-scoop::before {
+  content: "";
+
+  position: absolute;
+
+  left: 9px;
+  right: 9px;
+
+  top: 27px;
+
+  height: 18px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.62),
+      rgba(255, 174, 211, 0.08)
+    );
+
+  transform: rotate(-3deg);
+}
+
+.ice-scoop-top {
+  position: absolute;
+
+  left: 17px;
+  top: -6px;
+
+  width: 34px;
+  height: 29px;
+
+  border-radius: 50% 50% 42% 42%;
+
+  background:
+    linear-gradient(
+      145deg,
+      #fff8fc,
+      #ffcde4
+    );
+
+  z-index: 3;
+}
+
+.ice-scoop-middle {
+  position: absolute;
+
+  left: 7px;
+  right: 7px;
+
+  bottom: 10px;
+
+  height: 18px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45),
+      rgba(230, 120, 172, 0.18)
+    );
+}
+
+.ice-scoop-bottom {
+  position: absolute;
+
+  left: 13px;
+  right: 13px;
+
+  bottom: 1px;
+
+  height: 13px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f5a6ca,
+      #e989b7
+    );
+}
+
+
+/* CONE */
+
+.ice-cone {
+  position: absolute;
+
+  left: 50%;
+  top: 63px;
+
+  width: 45px;
+  height: 52px;
+
+  transform:
+    translateX(-50%)
+    perspective(80px)
+    rotateX(-3deg);
+
+  clip-path:
+    polygon(
+      5% 0,
+      95% 0,
+      67% 100%,
+      33% 100%
+    );
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffe4ad,
+      #eeb66b 50%,
+      #c98142
+    );
+
+  box-shadow:
+    0 9px 16px rgba(0, 0, 0, 0.22);
+
+  z-index: 1;
+}
+
+.cone-line {
+  position: absolute;
+
+  display: block;
+
+  width: 2px;
+
+  height: 66px;
+
+  background:
+    rgba(151, 88, 42, 0.38);
+
+  transform: rotate(35deg);
+}
+
+.cone-line-1 {
+  left: 9px;
+  top: -7px;
+}
+
+.cone-line-2 {
+  left: 21px;
+  top: -7px;
+}
+
+.cone-line-3 {
+  left: 33px;
+  top: -7px;
+}
+
+
+/* SIZES */
+
+.css-icecream-tiny {
+  width: 24px;
+  height: 34px;
+}
+
+.css-icecream-tiny .ice-scoop {
+  width: 20px;
+  height: 20px;
+  top: 2px;
+}
+
+.css-icecream-tiny .ice-scoop-top {
+  left: 5px;
+  top: -2px;
+  width: 10px;
+  height: 9px;
+}
+
+.css-icecream-tiny .ice-scoop-middle,
+.css-icecream-tiny .ice-scoop-bottom {
+  display: none;
+}
+
+.css-icecream-tiny .ice-cone {
+  width: 13px;
+  height: 15px;
+  top: 19px;
+}
+
+.css-icecream-tiny .ice-glow {
+  display: none;
+}
+
+.css-icecream-tiny .cone-line {
+  height: 20px;
+  width: 1px;
+}
+
+.css-icecream-tiny .cone-line-1 {
+  left: 3px;
+}
+
+.css-icecream-tiny .cone-line-2 {
+  left: 6px;
+}
+
+.css-icecream-tiny .cone-line-3 {
+  left: 9px;
+}
+
+
+.css-icecream-small {
+  transform: scale(0.78);
+  transform-origin: center;
+}
+
+.css-icecream-card {
+  transform: scale(0.72);
+  transform-origin: center;
+  margin: -13px 0;
+}
+
+.css-icecream-sundae {
+  transform: scale(0.72);
+  transform-origin: center;
+  margin: -15px 0;
+}
+
+.css-icecream-large {
+  width: 105px;
+  height: 145px;
+
+  transform: scale(1.05);
+
+  transform-origin: center;
+
+  margin: 8px 0 5px;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.little-icecream {
+  margin-bottom: 10px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+}
+
+.ice-script {
+  margin: 0;
+
+  font-family: "Caveat", cursive;
+
+  font-size: clamp(42px, 6vw, 58px);
+
+  color: rgba(255, 224, 239, 0.9);
+}
+
+.ice-subtitle {
+  margin: 5px 0 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(24px, 4vw, 34px);
+
+  color: rgba(255, 255, 255, 0.58);
+}
+
+
+/* =========================================
+   SECRET REVEAL
+========================================= */
+
+.ice-secret-text {
+  font-size: clamp(30px, 5vw, 44px);
+
+  line-height: 1.3;
+
+  margin-bottom: 2px;
+}
+
+.secret-icecream {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 2px;
+
+  min-height: 150px;
+
+  overflow: visible;
+}
+
+.ice-reveal-word {
+  margin: 3px 0 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(34px, 6vw, 50px);
+
+  font-weight: 600;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ffb0d5,
+      #fff1f8,
+      #d9c3ff,
+      #ffb0d5
+    );
+
+  background-size: 250% auto;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    iceTextGradient 5s linear infinite;
+}
+
+.tiny-ice-inline {
+  display: inline-flex;
+
+  align-items: center;
+
+  vertical-align: middle;
+
+  -webkit-text-fill-color: initial;
+}
+
+@keyframes iceTextGradient {
+  to {
+    background-position: 250% center;
+  }
+}
+
+.ice-joke {
+  margin: 12px 0 0;
+
+  font-size: 16px;
+
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ice-answer {
+  margin: 4px 0 0;
+
+  font-family: "Caveat", cursive;
+
+  font-size: 31px;
+
+  color: #ffc1df;
+}
+
+
+/* =========================================
+   CHOOSE SCOOP
+========================================= */
+
+.choose-label {
+  margin: 0 0 10px;
+
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 9px;
+
+  letter-spacing: 4px;
+
+  color: rgba(255, 213, 232, 0.5);
+}
+
+.choose-stage h2 {
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(32px, 5vw, 48px);
+
+  line-height: 1.15;
+
+  font-weight: 500;
+
+  color: rgba(255, 241, 248, 0.92);
+}
+
+.scoop-selection {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 18px;
+
+  width: min(650px, 92vw);
+
+  margin-top: 35px;
+}
+
+
+/* =========================================
+   SCOOP CARDS
+========================================= */
+
+.scoop-card {
+  position: relative;
+
+  min-height: 180px;
+
+  padding: 20px 14px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  backdrop-filter: blur(14px);
+
+  -webkit-backdrop-filter: blur(14px);
+
+  color: white;
+
+  cursor: pointer;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.scoop-card:hover {
+  border-color:
+    rgba(255, 180, 220, 0.35);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.04)
+    );
+}
+
+.scoop-card:disabled {
+  cursor: default;
+}
+
+.scoop-card:not(.scoop-selected):disabled {
+  opacity: 0.35;
+}
+
+.scoop-selected {
+  border-color:
+    rgba(255, 178, 220, 0.65);
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(255, 160, 210, 0.16),
+      transparent 60%
+    ),
+    rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    0 0 35px rgba(255, 130, 190, 0.15);
+}
+
+.scoop-emoji {
+  font-size: 62px;
+
+  margin-bottom: 9px;
+
+  line-height: 1;
+
+  min-height: 70px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.scoop-card strong {
+  font-family: "Playfair Display", serif;
+
+  font-size: 18px;
+
+  font-weight: 500;
+}
+
+.scoop-card > span {
+  margin-top: 5px;
+
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 10px;
+
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.scoop-reaction {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 20px;
+
+  font-family: "Caveat", cursive;
+
+  font-size: 22px;
+
+  color: rgba(255, 210, 230, 0.8);
+
+  min-height: 38px;
+}
+
+.scoop-reaction > span {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.scoop-reaction p {
+  margin: 0;
+}
+
+
+/* =========================================
+   FINAL SUNDAE
+========================================= */
+
+.final-sundae {
+  position: relative;
+
+  width: 300px;
+
+  height: 205px;
+
+  margin-bottom: 22px;
+
+  flex-shrink: 0;
+}
+
+.sundae-scoops {
+  position: absolute;
+
+  z-index: 3;
+
+  left: 50%;
+  top: 8px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+
+  align-items: flex-end;
+
+  gap: 0;
+}
+
+.final-scoop {
+  width: 78px;
+  height: 78px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 35% 25%,
+      rgba(255, 255, 255, 0.45),
+      transparent 22%
+    ),
+    rgba(255, 255, 255, 0.05);
+
+  filter:
+    drop-shadow(
+      0 7px 12px rgba(0, 0, 0, 0.25)
+    );
+
+  overflow: visible;
+}
+
+.strawberry-scoop {
+  transform: rotate(-8deg);
+
+  margin-right: -7px;
+
+  font-size: 47px;
+}
+
+.vanilla-scoop {
+  transform: translateY(-14px);
+
+  z-index: 2;
+}
+
+.chocolate-scoop {
+  transform: rotate(8deg);
+
+  margin-left: -7px;
+
+  font-size: 47px;
+}
+
+
+/* =========================================
+   SUNDAE GLASS
+========================================= */
+
+.sundae-glass {
+  position: absolute;
+
+  z-index: 2;
+
+  left: 50%;
+
+  bottom: 22px;
+
+  transform: translateX(-50%);
+
+  width: 205px;
+
+  height: 100px;
+
+  border-radius:
+    12px
+    12px
+    45px
+    45px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 185, 220, 0.35),
+      rgba(176, 105, 154, 0.55)
+    );
+
+  border:
+    1px solid rgba(255, 220, 238, 0.3);
+
+  box-shadow:
+    inset 0 5px 15px rgba(255, 255, 255, 0.1),
+    0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+.sundae-drip {
+  position: absolute;
+
+  top: -6px;
+
+  left: 10px;
+  right: 10px;
+
+  height: 20px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffe1ed,
+      #ffb9d8
+    );
+}
+
+.sundae-plate {
+  position: absolute;
+
+  z-index: 1;
+
+  bottom: 8px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 270px;
+
+  height: 20px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.65),
+      rgba(220, 185, 215, 0.25)
+    );
+
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   SUNDAE SPARKLES
+========================================= */
+
+.sundae-sparkle {
+  position: absolute;
+
+  z-index: 5;
+
+  color: #ffd1e7;
+
+  font-size: 20px;
+
+  text-shadow:
+    0 0 12px rgba(255, 160, 210, 0.7);
+
+  animation:
+    sundaeSparkle 2s ease-in-out infinite;
+}
+
+.sparkle-a {
+  top: 0;
+  left: 15px;
+}
+
+.sparkle-b {
+  top: 38px;
+  right: 10px;
+
+  animation-delay: 0.6s;
+}
+
+.sparkle-c {
+  bottom: 35px;
+  left: 35px;
+
+  animation-delay: 1s;
+}
+
+@keyframes sundaeSparkle {
+  0%,
+  100% {
+    opacity: 0.25;
+
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform: scale(1.25);
+  }
+}
+
+
+/* =========================================
+   FINAL BIRTHDAY TEXT
+========================================= */
+
+.final-ice-stage {
+  overflow: visible;
+
+  padding-top: 4px;
+}
+
+.birthday-small-title {
+  margin: 0 0 9px;
+
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 9px;
+
+  letter-spacing: 5px;
+
+  color: rgba(255, 215, 233, 0.48);
+}
+
+.final-ice-stage h1 {
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(48px, 8vw, 78px);
+
+  line-height: 1;
+
+  font-weight: 500;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ffafd4,
+      #fff3fa,
+      #ddc3ff,
+      #ffafd4
+    );
+
+  background-size: 250% auto;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    birthdayIceGradient 6s linear infinite;
+}
+
+@keyframes birthdayIceGradient {
+  to {
+    background-position: 250% center;
+  }
+}
+
+.birthday-name-ice {
+  margin-top: 10px;
+
+  font-family: "Caveat", cursive;
+
+  font-size: clamp(36px, 6vw, 52px);
+
+  color: rgba(255, 220, 238, 0.88);
+
+  line-height: 1;
+}
+
+.ice-divider {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin: 13px 0;
+}
+
+.ice-divider i {
+  width: 42px;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 180, 220, 0.45),
+      transparent
+    );
+}
+
+.ice-divider span {
+  font-size: 13px;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.divider-ice {
+  width: 24px;
+  height: 24px;
+}
+
+.ice-birthday-message {
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(18px, 3vw, 24px);
+
+  line-height: 1.45;
+
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ice-birthday-message > span {
+  color: rgba(255, 202, 227, 0.88);
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 5px;
+}
+
+.message-ice {
+  width: 24px;
+  height: 24px;
+
+  display: inline-flex;
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.ice-continue {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  margin-top: 22px;
+
+  padding: 13px 23px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 100px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 113, 183, 0.9),
+      rgba(181, 122, 255, 0.9)
+    );
+
+  color: white;
+
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 12px 35px rgba(255, 100, 180, 0.2);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.icecream-footer {
+  position: absolute;
+
+  bottom: 18px;
+
+  left: 0;
+  right: 0;
+
+  text-align: center;
+
+  font-family: "Caveat", cursive;
+
+  font-size: 14px;
+
+  color: rgba(255, 210, 230, 0.22);
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .icecream-content {
+    width: 94vw;
+
+    height: 100dvh;
+
+    min-height: 0;
+
+    padding:
+      25px
+      14px
+      48px;
+  }
+
+  .little-icecream {
+    margin-bottom: 7px;
+  }
+
+  .ice-script {
+    font-size: 40px;
+  }
+
+  .ice-subtitle {
+    font-size: 23px;
+  }
+
+  .ice-secret-text {
+    font-size: 29px;
+
+    line-height: 1.28;
+  }
+
+  .secret-icecream {
+    min-height: 130px;
+
+    margin-top: 0;
+  }
+
+  .css-icecream-large {
+    transform: scale(0.88);
+  }
+
+  .ice-reveal-word {
+    font-size: 34px;
+
+    gap: 5px;
+  }
+
+  .ice-joke {
+    font-size: 14px;
+
+    padding: 0 20px;
+
+    margin-top: 10px;
+  }
+
+  .ice-answer {
+    font-size: 27px;
+  }
+
+
+  /* CHOOSE */
+
+  .choose-label {
+    font-size: 7px;
+
+    letter-spacing: 3px;
+  }
+
+  .choose-stage h2 {
+    font-size: 31px;
+  }
+
+  .scoop-selection {
+    gap: 8px;
+
+    margin-top: 25px;
+  }
+
+  .scoop-card {
+    min-height: 155px;
+
+    padding: 13px 6px;
+
+    border-radius: 19px;
+  }
+
+  .scoop-emoji {
+    font-size: 45px;
+
+    min-height: 58px;
+  }
+
+  .scoop-card strong {
+    font-size: 14px;
+  }
+
+ .scoop-card span {
+  margin-top: 5px;
+
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 10px;
+
+  color: rgba(255, 255, 255, 0.42);
+}
+
+  .scoop-reaction {
+    font-size: 20px;
+
+    margin-top: 13px;
+  }
+
+
+  /* FINAL */
+
+  .final-ice-stage {
+    width: 100%;
+
+    padding-top: 0;
+  }
+
+  .final-sundae {
+    width: 300px;
+    height: 185px;
+
+    transform: scale(0.78);
+
+    margin-top: -7px;
+    margin-bottom: 4px;
+  }
+
+  .birthday-small-title {
+    font-size: 7px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 8px;
+  }
+
+  .final-ice-stage h1 {
+    font-size: 44px;
+  }
+
+  .birthday-name-ice {
+    font-size: 38px;
+
+    margin-top: 9px;
+  }
+
+  .ice-divider {
+    margin: 11px 0;
+
+    gap: 7px;
+  }
+
+  .ice-divider i {
+    width: 34px;
+  }
+
+  .ice-birthday-message {
+    font-size: 18px;
+
+    padding: 0 14px;
+  }
+
+  .ice-continue {
+    margin-top: 18px;
+  }
+
+  .icecream-footer {
+    font-size: 12px;
+
+    bottom: 10px;
+  }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .icecream-content {
+    padding:
+      20px
+      10px
+      44px;
+  }
+
+  .secret-icecream {
+    min-height: 118px;
+  }
+
+  .css-icecream-large {
+    transform: scale(0.78);
+  }
+
+  .ice-secret-text {
+    font-size: 26px;
+  }
+
+  .ice-reveal-word {
+    font-size: 31px;
+  }
+
+  .choose-stage h2 {
+    font-size: 27px;
+  }
+
+  .scoop-selection {
+    gap: 6px;
+
+    margin-top: 21px;
+  }
+
+  .scoop-card {
+    min-height: 140px;
+
+    padding: 10px 4px;
+  }
+
+  .scoop-emoji {
+    font-size: 39px;
+
+    min-height: 50px;
+  }
+
+  .scoop-card strong {
+    font-size: 12px;
+  }
+
+  .scoop-card span {
+    display: none;
+  }
+
+  .final-sundae {
+    transform: scale(0.66);
+
+    margin-top: -15px;
+    margin-bottom: -7px;
+  }
+
+  .final-ice-stage h1 {
+    font-size: 39px;
+  }
+
+  .birthday-name-ice {
+    font-size: 34px;
+  }
+
+  .ice-birthday-message {
+    font-size: 17px;
+  }
+
+  .ice-continue {
+    margin-top: 15px;
+  }
+}
+
+
+/* =========================================
+   VERY SHORT SCREENS
+   Prevent final slide crowding
+========================================= */
+
+@media (max-height: 700px) {
+
+  .final-sundae {
+    transform: scale(0.68);
+
+    margin-top: -20px;
+    margin-bottom: -18px;
+  }
+
+  .birthday-small-title {
+    margin-bottom: 5px;
+  }
+
+  .birthday-name-ice {
+    margin-top: 7px;
+  }
+
+  .ice-divider {
+    margin: 8px 0;
+  }
+
+  .ice-continue {
+    margin-top: 13px;
+  }
+}
+/* =========================================
+   VANILLA SCOOP — FINAL FIX
+========================================= */
+
+.vanilla-icon-wrapper {
+  width: 80px;
+  height: 115px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+
+  flex-shrink: 0;
+}
+
+.vanilla-icon-wrapper .css-icecream {
+  display: block;
+
+  position: relative;
+
+  width: 80px;
+  height: 115px;
+
+  transform: scale(0.72);
+
+  transform-origin: center center;
+
+  flex-shrink: 0;
+
+  overflow: visible;
+}
+
+
+/* Make sure every internal part is visible */
+
+.scoop-vanilla .ice-glow {
+  display: block;
+}
+
+.scoop-vanilla .ice-scoop {
+  display: block;
+}
+
+.scoop-vanilla .ice-scoop-top {
+  display: block;
+}
+
+.scoop-vanilla .ice-scoop-middle {
+  display: block;
+}
+
+.scoop-vanilla .ice-scoop-bottom {
+  display: block;
+}
+
+.scoop-vanilla .ice-cone {
+  display: block;
+}
+
+.scoop-vanilla .cone-line {
+  display: block;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .vanilla-icon-wrapper {
+    width: 70px;
+    height: 95px;
+  }
+
+  .vanilla-icon-wrapper .css-icecream {
+    transform: scale(0.62);
+  }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+  .vanilla-icon-wrapper {
+    width: 62px;
+    height: 85px;
+  }
+
+  .vanilla-icon-wrapper .css-icecream {
+    transform: scale(0.56);
+  }
+
+}

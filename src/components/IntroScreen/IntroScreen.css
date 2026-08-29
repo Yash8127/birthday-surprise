@@ -1,0 +1,728 @@
+/* =========================================
+   INTRO SCREEN
+========================================= */
+
+.intro-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(247, 145, 202, 0.11),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(183, 145, 255, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(244, 127, 186, 0.08),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #0c0712 0%,
+      #180d20 48%,
+      #0c0713 100%
+    );
+
+  color: white;
+}
+
+/* =========================================
+   AMBIENT ORBS
+========================================= */
+
+.intro-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+.intro-orb-one {
+  width: 320px;
+  height: 320px;
+
+  top: -120px;
+  left: -80px;
+
+  background: rgba(255, 120, 190, 0.11);
+
+  animation: orbFloatOne 10s ease-in-out infinite;
+}
+
+.intro-orb-two {
+  width: 280px;
+  height: 280px;
+
+  right: -80px;
+  bottom: -100px;
+
+  background: rgba(175, 130, 255, 0.1);
+
+  animation: orbFloatTwo 12s ease-in-out infinite;
+}
+
+.intro-orb-three {
+  width: 180px;
+  height: 180px;
+
+  right: 20%;
+  top: 15%;
+
+  background: rgba(255, 180, 215, 0.07);
+
+  animation: orbFloatThree 8s ease-in-out infinite;
+}
+
+@keyframes orbFloatOne {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(80px, 60px);
+  }
+}
+
+@keyframes orbFloatTwo {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-70px, -50px);
+  }
+}
+
+@keyframes orbFloatThree {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translate(-30px, 40px);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   STARS
+========================================= */
+
+.intro-stars {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.intro-star {
+  position: absolute;
+
+  width: 2px;
+  height: 2px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.75);
+
+  box-shadow:
+    0 0 5px rgba(255, 255, 255, 0.7),
+    0 0 12px rgba(255, 180, 220, 0.5);
+
+  animation-name: starTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* =========================================
+   FLOATING PETALS
+========================================= */
+
+.intro-petals {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.intro-petal {
+  position: absolute;
+
+  bottom: -40px;
+
+  font-size: 17px;
+
+  color: rgba(255, 190, 220, 0.7);
+
+  text-shadow:
+    0 0 10px rgba(255, 120, 190, 0.4),
+    0 0 25px rgba(255, 120, 190, 0.2);
+
+  filter: blur(0.1px);
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.intro-content {
+  position: relative;
+
+  z-index: 5;
+
+  width: 100%;
+  max-width: 620px;
+
+  padding: 30px 20px;
+
+  text-align: center;
+}
+
+/* =========================================
+   LABEL
+========================================= */
+
+.intro-label {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-bottom: 20px;
+
+  color: rgba(255, 215, 236, 0.55);
+
+  font-size: 9px;
+  font-weight: 500;
+
+  letter-spacing: 4px;
+}
+
+.intro-label span {
+  color: rgba(255, 160, 210, 0.7);
+}
+
+/* =========================================
+   GLASS CARD
+========================================= */
+
+.intro-card {
+  position: relative;
+
+  width: 100%;
+
+  padding: 54px 45px 43px;
+
+  border-radius: 34px;
+
+  border: 1px solid rgba(255, 255, 255, 0.11);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 35px 100px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+
+  overflow: hidden;
+}
+
+/* Inner glow */
+
+.intro-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  top: -210px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background: rgba(255, 130, 195, 0.14);
+
+  filter: blur(70px);
+
+  pointer-events: none;
+}
+
+/* Subtle shine */
+
+.intro-card::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 1px;
+
+  border-radius: 33px;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.05),
+      transparent 25%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.025)
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   CORNERS
+========================================= */
+
+.card-corner {
+  position: absolute;
+
+  width: 35px;
+  height: 35px;
+
+  border-color: rgba(255, 190, 220, 0.18);
+
+  pointer-events: none;
+}
+
+.card-corner-top {
+  top: 18px;
+  left: 18px;
+
+  border-top: 1px solid;
+  border-left: 1px solid;
+
+  border-radius: 8px 0 0 0;
+}
+
+.card-corner-bottom {
+  right: 18px;
+  bottom: 18px;
+
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+
+  border-radius: 0 0 8px 0;
+}
+
+/* =========================================
+   HEART
+========================================= */
+
+.intro-heart-wrapper {
+  position: relative;
+
+  width: 82px;
+  height: 82px;
+
+  margin: 0 auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart-aura {
+  position: absolute;
+
+  width: 60px;
+  height: 60px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 105, 180, 0.28);
+
+  filter: blur(22px);
+
+  animation: heartAura 2.2s ease-in-out infinite;
+}
+
+@keyframes heartAura {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.3);
+    opacity: 0.9;
+  }
+}
+
+.intro-heart {
+  position: relative;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 76px;
+  font-weight: 300;
+
+  line-height: 1;
+
+  color: #ffafd4;
+
+  text-shadow:
+    0 0 10px rgba(255, 125, 190, 0.75),
+    0 0 25px rgba(255, 125, 190, 0.4),
+    0 0 55px rgba(255, 125, 190, 0.2);
+}
+
+/* =========================================
+   GREETING
+========================================= */
+
+.intro-greeting {
+  position: relative;
+
+  margin: 0 0 5px;
+
+  font-family: "Caveat", cursive;
+
+  font-size: 29px;
+  font-weight: 500;
+
+  color: #ffb9da;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.intro-card h1 {
+  position: relative;
+
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(39px, 7vw, 58px);
+
+  line-height: 1.08;
+
+  font-weight: 500;
+
+  letter-spacing: -1.8px;
+
+  color: #ffffff;
+}
+.intro-card h1 span {
+  background:
+    linear-gradient(
+      90deg,
+      #ffc2df,
+      #ffffff,
+      #e5c9ff,
+      #ffc2df
+    );
+
+  background-size: 250% auto;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  animation: textGradient 6s linear infinite;
+}
+
+@keyframes textGradient {
+  to {
+    background-position: 250% center;
+  }
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.intro-description {
+  position: relative;
+
+  margin: 22px 0 30px;
+
+  color: rgba(255, 255, 255, 0.53);
+
+  font-size: 13px;
+
+  line-height: 1.8;
+
+  letter-spacing: 0.2px;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.intro-button {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  min-width: 205px;
+
+  padding: 15px 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  border-radius: 100px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 113, 181, 0.92),
+      rgba(201, 122, 255, 0.9)
+    );
+
+  color: white;
+
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 12px 35px rgba(255, 105, 180, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+
+  transition:
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+.intro-button:hover {
+  box-shadow:
+    0 17px 50px rgba(255, 105, 180, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+
+  filter: brightness(1.08);
+}
+
+.button-shine {
+  position: absolute;
+
+  top: 0;
+  left: -100%;
+
+  width: 70%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  animation: buttonShine 3.5s ease-in-out infinite;
+}
+
+@keyframes buttonShine {
+  0% {
+    left: -100%;
+  }
+
+  35%,
+  100% {
+    left: 150%;
+  }
+}
+
+.button-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.14);
+
+  font-size: 16px;
+
+  transition: transform 0.3s ease;
+}
+
+.intro-button:hover .button-icon {
+  transform: translateX(3px);
+}
+
+/* =========================================
+   HINT
+========================================= */
+
+.intro-hint {
+  margin-top: 17px;
+
+  color: rgba(255, 255, 255, 0.3);
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+  text-transform: uppercase;
+}
+
+.intro-hint span {
+  margin-left: 7px;
+
+  color: rgba(255, 180, 220, 0.5);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.intro-footer {
+  margin: 22px 0 0;
+
+  color: rgba(255, 220, 238, 0.32);
+
+  font-family: "Caveat", cursive;
+
+  font-size: 16px;
+
+  letter-spacing: 0.4px;
+}
+
+.intro-footer span {
+  color: rgba(255, 160, 210, 0.6);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .intro-content {
+    padding: 25px 15px;
+  }
+
+  .intro-label {
+    gap: 8px;
+
+    font-size: 7px;
+
+    letter-spacing: 2.5px;
+  }
+
+  .intro-card {
+    padding: 45px 22px 36px;
+
+    border-radius: 27px;
+  }
+
+  .intro-card::after {
+    border-radius: 26px;
+  }
+
+  .intro-heart-wrapper {
+    width: 70px;
+    height: 70px;
+
+    margin-bottom: 15px;
+  }
+
+  .intro-heart {
+    font-size: 64px;
+  }
+
+  .intro-greeting {
+    font-size: 26px;
+  }
+
+  .intro-card h1 {
+    font-size: 37px;
+
+    letter-spacing: -1.2px;
+  }
+
+  .intro-description {
+    font-size: 12px;
+
+    margin-top: 19px;
+    margin-bottom: 26px;
+  }
+
+  .intro-button {
+    min-width: 195px;
+
+    padding: 14px 17px;
+  }
+
+  .intro-footer {
+    font-size: 14px;
+  }
+
+  .intro-orb-one {
+    width: 220px;
+    height: 220px;
+  }
+
+  .intro-orb-two {
+    width: 210px;
+    height: 210px;
+  }
+}

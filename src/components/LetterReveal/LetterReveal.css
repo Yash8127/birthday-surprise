@@ -1,0 +1,1039 @@
+/* =========================================
+   PERSONAL LETTER REVEAL
+========================================= */
+
+.letter-reveal {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(255, 175, 215, 0.09),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 12% 85%,
+      rgba(145, 115, 255, 0.08),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(105, 165, 255, 0.06),
+      transparent 25%
+    ),
+    linear-gradient(
+      145deg,
+      #08070d,
+      #120b17 50%,
+      #07060b
+    );
+
+  color: white;
+}
+
+
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+.letter-glow {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(110px);
+
+  pointer-events: none;
+}
+
+.letter-glow-one {
+  width: 380px;
+  height: 380px;
+
+  left: -170px;
+  bottom: -120px;
+
+  background: rgba(255, 115, 190, 0.08);
+
+  animation:
+    letterGlowOne 11s ease-in-out infinite;
+}
+
+.letter-glow-two {
+  width: 320px;
+  height: 320px;
+
+  right: -120px;
+  top: -100px;
+
+  background: rgba(145, 120, 255, 0.08);
+
+  animation:
+    letterGlowTwo 13s ease-in-out infinite;
+}
+
+@keyframes letterGlowOne {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(80px, -55px);
+  }
+}
+
+@keyframes letterGlowTwo {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-70px, 70px);
+  }
+}
+
+
+/* =========================================
+   STARS
+========================================= */
+
+.letter-stars {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.letter-stars span {
+  position: absolute;
+
+  width: 2px;
+  height: 2px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.5);
+
+  animation:
+    letterStar 4s ease-in-out infinite;
+}
+
+@keyframes letterStar {
+
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.letter-content {
+  position: relative;
+
+  z-index: 10;
+
+  width: min(900px, 94vw);
+
+  min-height: 100vh;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding:
+    35px
+    20px
+    65px;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.letter-intro {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.moon {
+  font-size: 55px;
+
+  margin-bottom: 18px;
+
+  filter:
+    drop-shadow(
+      0 0 22px rgba(210, 185, 255, 0.35)
+    );
+}
+
+.letter-kicker {
+  margin: 0 0 8px;
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 9px;
+
+  letter-spacing: 5px;
+
+  color:
+    rgba(255, 215, 235, 0.42);
+}
+
+.letter-intro h1 {
+  margin: 0;
+
+  font-family:
+    "Caveat",
+    cursive;
+
+  font-size:
+    clamp(42px, 7vw, 64px);
+
+  font-weight: 400;
+
+  color:
+    rgba(255, 230, 242, 0.92);
+}
+
+
+/* =========================================
+   ENVELOPE
+========================================= */
+
+.envelope-wrapper {
+  margin-top: 35px;
+}
+
+.envelope-button {
+  border: 0;
+
+  padding: 0;
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.envelope {
+  position: relative;
+
+  width: 260px;
+  height: 175px;
+
+  perspective: 900px;
+
+  filter:
+    drop-shadow(
+      0 22px 35px rgba(0, 0, 0, 0.35)
+    );
+}
+
+
+/* Letter inside */
+
+.envelope-paper {
+  position: absolute;
+
+  z-index: 1;
+
+  left: 50%;
+  bottom: 20px;
+
+  transform: translateX(-50%);
+
+  width: 205px;
+  height: 125px;
+
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: center;
+
+  padding-top: 18px;
+
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      145deg,
+      #fffafc,
+      #f8edf3
+    );
+
+  color: #d68aaa;
+
+  border-radius: 3px;
+}
+
+.envelope-paper span {
+  font-size: 25px;
+}
+
+
+/* Envelope body */
+
+.envelope-body {
+  position: absolute;
+
+  z-index: 3;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 190, 220, 0.95),
+      rgba(187, 130, 170, 0.9)
+    );
+
+  clip-path:
+    polygon(
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+
+  border-radius: 8px;
+
+  border:
+    1px solid rgba(255, 235, 245, 0.28);
+
+  overflow: hidden;
+}
+
+
+/* Envelope folds */
+
+.envelope-body::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 50%;
+  height: 75%;
+
+  background:
+    rgba(255, 225, 238, 0.25);
+
+  clip-path:
+    polygon(
+      0 0,
+      100% 100%,
+      0 100%
+    );
+}
+
+.envelope-body::after {
+  content: "";
+
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+
+  width: 50%;
+  height: 75%;
+
+  background:
+    rgba(130, 80, 125, 0.18);
+
+  clip-path:
+    polygon(
+      100% 0,
+      100% 100%,
+      0 100%
+    );
+}
+
+
+/* Flap */
+
+.envelope-flap {
+  position: absolute;
+
+  z-index: 5;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  transform-origin: top center;
+
+  backface-visibility: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffd5e8,
+      #c990b5
+    );
+
+  clip-path:
+    polygon(
+      0 0,
+      100% 0,
+      50% 62%
+    );
+
+  border-radius: 8px 8px 0 0;
+
+  border-top:
+    1px solid
+    rgba(255, 255, 255, 0.25);
+}
+
+
+/* Heart */
+
+.envelope-heart {
+  position: absolute;
+
+  z-index: 10;
+
+  left: 50%;
+  top: 52%;
+
+  transform:
+    translate(-50%, -50%);
+
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 238, 247, 0.14);
+
+  border:
+    1px solid
+    rgba(255, 238, 247, 0.3);
+
+  color: #fff1f8;
+
+  font-size: 24px;
+
+  text-shadow:
+    0 0 15px rgba(255, 170, 215, 0.7);
+}
+
+
+/* =========================================
+   OPEN CAPTION
+========================================= */
+
+.open-caption {
+  margin: 18px 0 15px;
+
+  font-family:
+    "Caveat",
+    cursive;
+
+  font-size: 24px;
+
+  color:
+    rgba(255, 220, 236, 0.7);
+}
+
+
+/* =========================================
+   OPEN BUTTON
+========================================= */
+
+.open-letter-button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  padding: 12px 23px;
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.12);
+
+  border-radius: 100px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 145, 200, 0.18),
+      rgba(160, 125, 255, 0.14)
+    );
+
+  color: rgba(255, 240, 248, 0.88);
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =========================================
+   LETTER STAGE
+========================================= */
+
+.letter-stage {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 650px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================
+   OPENED ENVELOPE
+========================================= */
+
+.opened-envelope {
+  position: absolute;
+
+  z-index: 1;
+
+  width: 280px;
+  height: 190px;
+}
+
+.opened-envelope-body {
+  width: 100%;
+  height: 100%;
+
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 190, 220, 0.8),
+      rgba(150, 105, 145, 0.7)
+    );
+}
+
+
+/* =========================================
+   LETTER PAPER
+========================================= */
+
+.letter-paper {
+  position: relative;
+
+  z-index: 5;
+
+  width:
+    min(620px, 90vw);
+
+  min-height: 460px;
+
+  box-sizing: border-box;
+
+  padding: 4px;
+
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 225, 238, 0.9),
+      rgba(220, 194, 220, 0.8)
+    );
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.35),
+    0 0 40px rgba(255, 165, 215, 0.08);
+}
+
+
+/* Paper */
+
+.paper-inner {
+  min-height: 100%;
+
+  box-sizing: border-box;
+
+  padding:
+    34px
+    38px
+    35px;
+
+  border-radius: 5px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #fffdfd,
+      #fff5fa
+    );
+
+  color: #4b3545;
+
+  text-align: left;
+}
+
+
+/* =========================================
+   PAPER HEADER
+========================================= */
+
+.paper-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-bottom: 28px;
+
+  color: #d89bb8;
+}
+
+.paper-top span {
+  font-size: 15px;
+}
+
+.paper-label {
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 8px;
+
+  letter-spacing: 4px;
+
+  color: #bc8ca8;
+}
+
+
+/* =========================================
+   GREETING
+========================================= */
+
+.paper-inner h2 {
+  margin: 0 0 28px;
+
+  font-family:
+    "Caveat",
+    cursive;
+
+  font-size:
+    clamp(32px, 5vw, 42px);
+
+  font-weight: 500;
+
+  color: #6d4b60;
+}
+
+
+/* =========================================
+   LETTER LINES
+========================================= */
+
+.letter-lines {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 17px;
+}
+
+.letter-lines p {
+  margin: 0;
+
+  font-family:
+    "Playfair Display",
+    serif;
+
+  font-size:
+    clamp(15px, 2vw, 18px);
+
+  line-height: 1.75;
+
+  color:
+    rgba(72, 51, 64, 0.78);
+}
+
+
+/* =========================================
+   SIGNATURE
+========================================= */
+
+.letter-signature {
+  margin-top: 35px;
+
+  padding-top: 22px;
+
+  border-top:
+    1px solid
+    rgba(190, 145, 170, 0.25);
+
+  text-align: right;
+
+  font-family:
+    "Caveat",
+    cursive;
+
+  font-size: 25px;
+
+  color: #b47a9c;
+}
+
+
+/* =========================================
+   SPARKLES
+========================================= */
+
+.letter-sparkles {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 7;
+
+  pointer-events: none;
+}
+
+.letter-sparkles span {
+  position: absolute;
+
+  color:
+    rgba(255, 210, 235, 0.8);
+
+  font-size: 19px;
+
+  text-shadow:
+    0 0 14px rgba(255, 150, 210, 0.7);
+
+  animation:
+    letterSparkle 2.5s ease-in-out infinite;
+}
+
+.letter-sparkles span:nth-child(1) {
+  top: 13%;
+  left: 13%;
+}
+
+.letter-sparkles span:nth-child(2) {
+  top: 22%;
+  right: 12%;
+
+  animation-delay: 0.6s;
+}
+
+.letter-sparkles span:nth-child(3) {
+  bottom: 23%;
+  left: 17%;
+
+  animation-delay: 1s;
+}
+
+.letter-sparkles span:nth-child(4) {
+  bottom: 17%;
+  right: 17%;
+
+  animation-delay: 1.5s;
+}
+
+@keyframes letterSparkle {
+
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+
+/* =========================================
+   CONTINUE
+========================================= */
+
+.letter-continue {
+  position: relative;
+
+  z-index: 10;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  margin-top: 25px;
+
+  padding: 13px 24px;
+
+  border:
+    1px solid
+    rgba(255, 210, 232, 0.2);
+
+  border-radius: 100px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 150, 205, 0.18),
+      rgba(160, 130, 255, 0.14)
+    );
+
+  color:
+    rgba(255, 239, 247, 0.9);
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 11px;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.letter-footer {
+  position: absolute;
+
+  z-index: 10;
+
+  bottom: 18px;
+
+  left: 0;
+  right: 0;
+
+  text-align: center;
+
+  font-family:
+    "Caveat",
+    cursive;
+
+  font-size: 14px;
+
+  color:
+    rgba(255, 215, 230, 0.22);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .letter-content {
+    width: 94vw;
+
+    padding:
+      25px
+      12px
+      55px;
+  }
+
+  .moon {
+    font-size: 48px;
+  }
+
+  .letter-kicker {
+    font-size: 7px;
+    letter-spacing: 3px;
+  }
+
+  .letter-intro h1 {
+    font-size: 42px;
+  }
+
+  .envelope-wrapper {
+    margin-top: 28px;
+  }
+
+  .envelope {
+    width: 225px;
+    height: 150px;
+  }
+
+  .envelope-paper {
+    width: 175px;
+    height: 110px;
+  }
+
+  .open-caption {
+    font-size: 22px;
+  }
+
+  .letter-stage {
+    min-height: 600px;
+  }
+
+  .letter-paper {
+    width: 94vw;
+
+    min-height: 470px;
+  }
+
+  .paper-inner {
+    padding:
+      27px
+      22px
+      28px;
+  }
+
+  .paper-top {
+    margin-bottom: 22px;
+  }
+
+  .paper-label {
+    font-size: 7px;
+    letter-spacing: 3px;
+  }
+
+  .paper-inner h2 {
+    font-size: 32px;
+
+    margin-bottom: 23px;
+  }
+
+  .letter-lines {
+    gap: 13px;
+  }
+
+  .letter-lines p {
+    font-size: 15px;
+
+    line-height: 1.65;
+  }
+
+  .letter-signature {
+    margin-top: 25px;
+
+    font-size: 22px;
+  }
+
+  .letter-continue {
+    margin-top: 20px;
+  }
+
+  .letter-footer {
+    bottom: 10px;
+
+    font-size: 12px;
+  }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .letter-intro h1 {
+    font-size: 37px;
+  }
+
+  .envelope {
+    width: 205px;
+    height: 138px;
+  }
+
+  .envelope-paper {
+    width: 160px;
+    height: 100px;
+  }
+
+  .letter-paper {
+    width: 95vw;
+  }
+
+  .paper-inner {
+    padding:
+      24px
+      18px
+      25px;
+  }
+
+  .paper-inner h2 {
+    font-size: 29px;
+  }
+
+  .letter-lines p {
+    font-size: 14px;
+
+    line-height: 1.6;
+  }
+
+  .letter-signature {
+    font-size: 20px;
+  }
+}

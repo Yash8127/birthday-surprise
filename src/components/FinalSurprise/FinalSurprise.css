@@ -1,0 +1,1770 @@
+/* =========================================================
+   PHASE 7 — FINAL SURPRISE
+   Stable / Responsive / No Horizontal Jump
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.final-surprise {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  min-height: 620px;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 25% 50%,
+      rgba(211, 83, 168, 0.16),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(124, 91, 204, 0.13),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #09050e,
+      #120818 50%,
+      #08050d
+    );
+
+  color: #fff;
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   BACKGROUND ORBS
+========================================================= */
+
+.fs-orb {
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  border-radius: 50%;
+
+  filter: blur(130px);
+
+  opacity: 0.15;
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+.fs-orb-left {
+  left: -250px;
+  bottom: -220px;
+
+  background: #e866b1;
+}
+
+.fs-orb-right {
+  right: -250px;
+  top: -230px;
+
+  background: #8c6be5;
+}
+
+
+/* =========================================================
+   STARS
+========================================================= */
+
+.fs-stars {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+.fs-stars span {
+  position: absolute;
+
+  width: 2px;
+  height: 2px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 235, 247, 0.65);
+
+  box-shadow:
+    0 0 10px
+    rgba(255, 205, 232, 0.7);
+
+  animation:
+    fsStar
+    4s
+    ease-in-out
+    infinite;
+}
+
+@keyframes fsStar {
+
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+}
+
+
+/* =========================================================
+   HEADER
+   IMPORTANT:
+   .fs-header itself is NOT responsible for centering.
+   The anchor controls the position.
+========================================================= */
+
+.fs-header-anchor {
+  position: absolute;
+
+  z-index: 100;
+
+  top: 31px;
+  left: 0;
+
+  width: 100%;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+
+  overflow: visible;
+}
+
+.fs-header-anchor .fs-header {
+  position: relative;
+
+  top: auto;
+  left: auto;
+
+  width: max-content;
+  max-width: calc(100vw - 30px);
+
+  margin: 0;
+  padding: 0;
+
+  transform: none !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  white-space: nowrap;
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 8px;
+
+  line-height: 1;
+
+  letter-spacing: 4px;
+
+  color:
+    rgba(255, 224, 240, 0.5);
+}
+
+.fs-header-line {
+  flex: 0 0 auto;
+
+  width: 55px;
+  height: 1px;
+
+  background:
+    rgba(255, 190, 220, 0.2);
+}
+
+.fs-header-dot {
+  flex: 0 0 auto;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #f38abb;
+
+  box-shadow:
+    0 0 12px
+    rgba(255, 128, 190, 0.9);
+}
+
+.fs-header-heart {
+  flex: 0 0 auto;
+
+  color: #ef91bd;
+
+  font-size: 13px;
+
+  letter-spacing: 0;
+}
+
+
+/* =========================================================
+   OPENING SCREEN
+========================================================= */
+
+.fs-opening {
+  position: relative;
+
+  z-index: 10;
+
+  width: min(92%, 850px);
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.fs-opening-small {
+  margin: 0 0 13px;
+
+  font-family:
+    "Caveat",
+    cursive;
+
+  font-size:
+    clamp(21px, 2.5vw, 29px);
+
+  line-height: 1.1;
+
+  color:
+    rgba(255, 214, 234, 0.72);
+}
+
+.fs-opening h1 {
+  margin: 0;
+
+  font-family:
+    "Playfair Display",
+    serif;
+
+  font-size:
+    clamp(48px, 6.5vw, 82px);
+
+  line-height: 0.96;
+
+  font-weight: 500;
+
+  letter-spacing: -2px;
+
+  color: #fff4fa;
+}
+
+.fs-opening h1 em {
+  color: #eba9d0;
+
+  font-style: italic;
+}
+
+.fs-opening-description {
+  margin:
+    18px
+    0
+    0;
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  color:
+    rgba(255, 231, 243, 0.43);
+}
+
+
+/* =========================================================
+   GIFT AREA
+========================================================= */
+
+.fs-gift-area {
+  position: relative;
+
+  width: 220px;
+  height: 190px;
+
+  margin: 35px auto 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  cursor: pointer;
+
+  left: 0;
+  transform: translateX(0);
+
+  overflow: visible;
+}
+
+.fs-gift {
+  position: relative;
+
+  width: 145px;
+  height: 125px;
+
+  margin: 0 auto;
+
+  left: 0;
+  transform: translateX(0);
+}
+
+
+/* =========================================================
+   GIFT BODY
+========================================================= */
+
+.fs-gift-body {
+  position: absolute;
+
+  left: 7px;
+  right: 7px;
+
+  bottom: 0;
+
+  height: 87px;
+
+  border-radius:
+    8px
+    8px
+    14px
+    14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #edadd0,
+      #c8679d
+    );
+
+  box-shadow:
+    inset 0 1px 0
+    rgba(255, 255, 255, 0.4),
+
+    0 20px 40px
+    rgba(212, 79, 160, 0.2);
+}
+
+
+/* =========================================================
+   GIFT LID
+========================================================= */
+
+.fs-gift-lid {
+  position: absolute;
+
+  z-index: 5;
+
+  left: -1px;
+  right: -1px;
+
+  top: 18px;
+
+  height: 38px;
+
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f6c0dc,
+      #db7daf
+    );
+
+  box-shadow:
+    inset 0 1px 0
+    rgba(255, 255, 255, 0.55);
+}
+
+.fs-ribbon-horizontal {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  top: 14px;
+
+  height: 9px;
+
+  background:
+    rgba(255, 237, 247, 0.65);
+}
+
+
+/* =========================================================
+   GIFT RIBBON
+========================================================= */
+
+.fs-ribbon-vertical {
+  position: absolute;
+
+  left: 50%;
+  top: 0;
+  bottom: 0;
+
+  width: 18px;
+
+  transform: translateX(-50%);
+
+  background:
+    rgba(255, 233, 245, 0.62);
+}
+
+.fs-gift-heart {
+  position: absolute;
+
+  left: 50%;
+  top: 53%;
+
+  transform:
+    translate(-50%, -50%);
+
+  font-size: 27px;
+
+  color:
+    rgba(255, 243, 250, 0.8);
+}
+
+
+/* =========================================================
+   BOW
+========================================================= */
+
+.fs-bow {
+  position: absolute;
+
+  z-index: 10;
+
+  left: 50%;
+  top: 0;
+
+  width: 70px;
+  height: 35px;
+
+  transform: translateX(-50%);
+}
+
+.fs-bow span {
+  position: absolute;
+
+  top: 5px;
+
+  width: 37px;
+  height: 25px;
+
+  border-radius:
+    70%
+    20%
+    70%
+    20%;
+
+  background:
+    #efa7ca;
+}
+
+.fs-bow span:first-child {
+  left: 0;
+
+  transform: rotate(-25deg);
+}
+
+.fs-bow span:nth-child(2) {
+  right: 0;
+
+  transform: rotate(25deg);
+}
+
+.fs-bow i {
+  position: absolute;
+
+  left: 50%;
+  top: 10px;
+
+  width: 17px;
+  height: 17px;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background: #d879a9;
+}
+
+
+/* =========================================================
+   GIFT SPARKLES
+========================================================= */
+
+.fs-gift-spark {
+  position: absolute;
+
+  color: #ffd5e8;
+
+  text-shadow:
+    0 0 15px
+    rgba(255, 158, 207, 0.8);
+
+  animation:
+    fsGiftSpark
+    2.3s
+    ease-in-out
+    infinite;
+}
+
+.fs-spark-1 {
+  left: 24px;
+  top: 48px;
+
+  font-size: 18px;
+}
+
+.fs-spark-2 {
+  right: 25px;
+  top: 34px;
+
+  font-size: 15px;
+
+  animation-delay: 0.6s;
+}
+
+.fs-spark-3 {
+  right: 30px;
+  bottom: 47px;
+
+  font-size: 16px;
+
+  animation-delay: 1s;
+}
+
+@keyframes fsGiftSpark {
+
+  0%,
+  100% {
+    opacity: 0.25;
+
+    transform:
+      scale(0.7)
+      rotate(0);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      scale(1.25)
+      rotate(15deg);
+  }
+}
+
+
+/* =========================================================
+   OPEN BUTTON
+========================================================= */
+
+.fs-open-button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  padding:
+    13px
+    25px;
+
+  border:
+    1px solid
+    rgba(255, 204, 229, 0.28);
+
+  border-radius: 100px;
+
+  background:
+    rgba(255, 178, 216, 0.08);
+
+  backdrop-filter: blur(12px);
+
+  -webkit-backdrop-filter: blur(12px);
+
+  color: #ffeaf5;
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 10px;
+
+  cursor: pointer;
+}
+
+.fs-open-button span:last-child {
+  font-size: 17px;
+
+  color: #f0a7ce;
+}
+
+.fs-opening-hint {
+  margin: 13px 0 0;
+
+  font-family:
+    "Caveat",
+    cursive;
+
+  font-size: 15px;
+
+  color:
+    rgba(255, 219, 237, 0.3);
+}
+
+
+/* =========================================================
+   REVEAL
+========================================================= */
+
+.fs-reveal {
+  position: relative;
+
+  z-index: 10;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   MAIN REVEAL GRID
+
+   Fixed two-column geometry.
+   The image cannot push the text.
+========================================================= */
+
+.fs-main {
+  position: relative;
+
+  width: min(1180px, 90%);
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 0.95fr);
+
+  align-items: center;
+
+  gap: clamp(40px, 5vw, 85px);
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   ICE CREAM SLOT
+
+   This is the important part.
+   The slot owns the grid position.
+   The animated image lives inside it.
+========================================================= */
+
+.fs-icecream-slot {
+  position: relative;
+
+  width: 100%;
+
+  height: min(72vh, 650px);
+
+  min-height: 470px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+
+  min-width: 0;
+}
+
+.fs-icecream-wrapper {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex: none;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   IMAGE GLOW
+========================================================= */
+
+.fs-image-glow {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 70%;
+
+  aspect-ratio: 1;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(239, 83, 169, 0.5),
+      rgba(176, 76, 194, 0.16) 42%,
+      transparent 70%
+    );
+
+  filter: blur(35px);
+
+  animation:
+    fsImageGlow
+    4s
+    ease-in-out
+    infinite;
+
+  pointer-events: none;
+}
+
+@keyframes fsImageGlow {
+
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(0.92);
+
+    opacity: 0.65;
+  }
+
+  50% {
+    transform:
+      translate(-50%, -50%)
+      scale(1.08);
+
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   IMAGE FRAME
+========================================================= */
+
+.fs-image-frame {
+  position: relative;
+
+  z-index: 5;
+
+  width: min(480px, 90%);
+
+  max-height: 650px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+}
+
+.fs-icecream-image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  max-width: 100%;
+  max-height: 650px;
+
+  object-fit: contain;
+
+  border-radius: 28px;
+
+  filter:
+    drop-shadow(
+      0 25px 45px
+      rgba(0, 0, 0, 0.4)
+    )
+    drop-shadow(
+      0 0 35px
+      rgba(238, 84, 172, 0.18)
+    );
+
+  animation:
+    fsIceCreamFloat
+    5s
+    ease-in-out
+    infinite;
+}
+
+@keyframes fsIceCreamFloat {
+
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-1deg);
+  }
+
+  50% {
+    transform:
+      translateY(-10px)
+      rotate(1deg);
+  }
+}
+
+
+/* =========================================================
+   FLOATING DECORATION
+========================================================= */
+
+.fs-floating {
+  position: absolute;
+
+  z-index: 10;
+
+  color: #ffb8da;
+
+  text-shadow:
+    0 0 18px
+    rgba(255, 124, 191, 0.8);
+
+  pointer-events: none;
+}
+
+.fs-floating-heart {
+  left: 11%;
+  top: 23%;
+
+  font-size: 32px;
+}
+
+.fs-floating-star {
+  right: 8%;
+  top: 27%;
+
+  font-size: 25px;
+}
+
+.fs-floating-spark {
+  left: 17%;
+  bottom: 20%;
+
+  font-size: 27px;
+}
+
+
+/* =========================================================
+   TEXT CONTENT
+========================================================= */
+
+.fs-content {
+  position: relative;
+
+  z-index: 20;
+
+  width: 100%;
+  min-width: 0;
+
+  max-width: 520px;
+
+  justify-self: start;
+
+  text-align: left;
+
+  padding: 20px 0;
+}
+
+
+/* =========================================================
+   CONTENT LABEL
+========================================================= */
+
+.fs-content-label {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  width: 100%;
+
+  margin-bottom: 16px;
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 8px;
+
+  line-height: 1.2;
+
+  letter-spacing: 3.5px;
+
+  color:
+    rgba(255, 220, 238, 0.5);
+}
+
+.fs-content-label span {
+  flex: 0 0 auto;
+
+  color: #f3a1c9;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.fs-content h2 {
+  margin: 0;
+
+  max-width: 100%;
+
+  font-family:
+    "Playfair Display",
+    serif;
+
+  font-size:
+    clamp(52px, 5.2vw, 76px);
+
+  line-height: 0.97;
+
+  font-weight: 500;
+
+  letter-spacing: -2px;
+
+  color: #fff5fa;
+}
+
+.fs-content h2 em {
+  color: #eba6cf;
+
+  font-style: italic;
+}
+
+.fs-heading-heart {
+  display: inline-block;
+
+  margin-left: 8px;
+
+  color: #ef83b9;
+
+  font-size: 0.6em;
+
+  transform: translateY(-10px);
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.fs-divider {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  width: 210px;
+
+  margin:
+    25px
+    0
+    20px;
+}
+
+.fs-divider span {
+  flex: 1;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 170, 211, 0.4)
+    );
+}
+
+.fs-divider span:last-child {
+  background:
+    linear-gradient(
+      to left,
+      transparent,
+      rgba(255, 170, 211, 0.4)
+    );
+}
+
+.fs-divider i {
+  color: #f09bc5;
+
+  font-style: normal;
+
+  font-size: 14px;
+}
+
+
+/* =========================================================
+   MESSAGE
+========================================================= */
+
+.fs-message {
+  margin: 0;
+
+  font-family:
+    "Caveat",
+    cursive;
+
+  font-size:
+    clamp(23px, 2.2vw, 29px);
+
+  line-height: 1.25;
+
+  color:
+    rgba(255, 224, 239, 0.7);
+}
+
+.fs-personal {
+  margin:
+    12px
+    0
+    0;
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 11px;
+
+  line-height: 1.7;
+
+  color:
+    rgba(255, 225, 239, 0.36);
+}
+
+
+/* =========================================================
+   ICONS
+========================================================= */
+
+.fs-icons {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 25px;
+}
+
+.fs-icons div {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border:
+    1px solid
+    rgba(255, 187, 218, 0.25);
+
+  border-radius: 50%;
+
+  background:
+    rgba(255, 169, 214, 0.06);
+
+  box-shadow:
+    inset 0 0 20px
+    rgba(255, 173, 214, 0.04);
+}
+
+.fs-icons div span {
+  font-size: 17px;
+}
+
+.fs-icons .fs-icon-main {
+  width: 56px;
+  height: 56px;
+
+  border-color:
+    rgba(255, 178, 215, 0.42);
+
+  background:
+    rgba(255, 167, 211, 0.1);
+
+  box-shadow:
+    0 0 25px
+    rgba(236, 101, 178, 0.14);
+}
+
+
+/* =========================================================
+   FINAL BUTTON
+========================================================= */
+
+.fs-final-button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 17px;
+
+  margin-top: 30px;
+
+  padding:
+    14px
+    25px;
+
+  border: 0;
+
+  border-radius: 100px;
+
+  background:
+    linear-gradient(
+      110deg,
+      #ed69ae,
+      #a16be1
+    );
+
+  color: white;
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 10px;
+
+  box-shadow:
+    0 12px 38px
+    rgba(211, 87, 169, 0.27);
+
+  cursor: pointer;
+}
+
+.fs-final-button span:last-child {
+  font-size: 17px;
+}
+
+
+/* =========================================================
+   PARTICLE BURST
+========================================================= */
+
+.fs-burst {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 1px;
+  height: 1px;
+
+  z-index: 50;
+
+  pointer-events: none;
+}
+
+.fs-burst span {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  color: #ffc9e2;
+
+  font-size: 15px;
+
+  opacity: 0;
+
+  animation:
+    fsBurst
+    1.7s
+    ease-out
+    forwards;
+
+  animation-delay:
+    var(--delay);
+}
+
+@keyframes fsBurst {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      rotate(var(--angle))
+      translateY(0)
+      scale(0.3);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      rotate(var(--angle))
+      translateY(-230px)
+      scale(1);
+  }
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.fs-footer {
+  position: absolute;
+
+  z-index: 30;
+
+  left: 50%;
+  bottom: 21px;
+
+  transform: translateX(-50%);
+
+  white-space: nowrap;
+
+  font-family:
+    "Caveat",
+    cursive;
+
+  font-size: 13px;
+
+  color:
+    rgba(255, 219, 237, 0.25);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) and (min-width: 701px) {
+
+  .fs-main {
+    width: 92%;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    gap: 30px;
+  }
+
+  .fs-icecream-slot {
+    height: 65vh;
+
+    min-height: 430px;
+  }
+
+  .fs-image-frame {
+    width: 95%;
+  }
+
+  .fs-content h2 {
+    font-size: 50px;
+  }
+
+  .fs-content-label {
+    letter-spacing: 2.5px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .final-surprise {
+    height: auto;
+
+    min-height: 100dvh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding:
+      78px
+      0
+      75px;
+  }
+
+
+  /* -------------------------
+     HEADER
+  ------------------------- */
+
+  .fs-header-anchor {
+    top: 21px;
+
+    height: 25px;
+  }
+
+  .fs-header-anchor .fs-header {
+    gap: 7px;
+
+    font-size: 6px;
+
+    letter-spacing: 2.2px;
+  }
+
+  .fs-header-line {
+    width: 25px;
+  }
+
+
+  /* -------------------------
+     OPENING
+  ------------------------- */
+
+  .fs-opening {
+    width: 92%;
+  }
+
+  .fs-opening-small {
+    font-size: 20px;
+
+    margin-bottom: 10px;
+  }
+
+  .fs-opening h1 {
+    font-size:
+      clamp(39px, 11vw, 54px);
+
+    letter-spacing: -1px;
+  }
+
+  .fs-opening-description {
+    max-width: 280px;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+  }
+
+
+  /* -------------------------
+     GIFT
+  ------------------------- */
+
+  .fs-gift-area {
+    width: 205px;
+    height: 190px;
+
+    margin-top: 13px;
+  }
+
+  .fs-gift {
+    transform:
+      translateX(-50%)
+      scale(0.9);
+  }
+
+
+  /* -------------------------
+     REVEAL
+  ------------------------- */
+
+  .fs-reveal {
+    min-height:
+      calc(100dvh - 30px);
+
+    height: auto;
+
+    align-items: flex-start;
+  }
+
+  .fs-main {
+    width: 92%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding-bottom: 20px;
+  }
+
+
+  /* -------------------------
+     ICE CREAM SLOT
+  ------------------------- */
+
+  .fs-icecream-slot {
+    width: 100%;
+
+    height: auto;
+
+    min-height: 360px;
+
+    max-height: 48vh;
+
+    flex-shrink: 0;
+
+    overflow: visible;
+  }
+
+  .fs-icecream-wrapper {
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 0;
+
+    max-height: none;
+  }
+
+  .fs-image-frame {
+    width:
+      min(88vw, 410px);
+
+    max-height: 45vh;
+  }
+
+  .fs-icecream-image {
+    width: 100%;
+
+    max-width: 100%;
+
+    max-height: 45vh;
+
+    object-fit: contain;
+
+    border-radius: 22px;
+  }
+
+  .fs-image-glow {
+    width: 75%;
+
+    filter: blur(30px);
+  }
+
+
+  /* -------------------------
+     FLOATING DECORATIONS
+  ------------------------- */
+
+  .fs-floating-heart {
+    left: 4%;
+
+    top: 18%;
+
+    font-size: 25px;
+  }
+
+  .fs-floating-star {
+    right: 3%;
+
+    top: 20%;
+
+    font-size: 21px;
+  }
+
+  .fs-floating-spark {
+    left: 8%;
+
+    bottom: 13%;
+
+    font-size: 21px;
+  }
+
+
+  /* -------------------------
+     CONTENT
+  ------------------------- */
+
+  .fs-content {
+    width: 100%;
+
+    max-width: 500px;
+
+    padding:
+      8px
+      0
+      0;
+
+    text-align: center;
+
+    justify-self: center;
+  }
+
+  .fs-content-label {
+    justify-content: center;
+
+    gap: 6px;
+
+    margin-bottom: 11px;
+
+    font-size: 6px;
+
+    letter-spacing: 2.1px;
+  }
+
+  .fs-content h2 {
+    font-size:
+      clamp(39px, 11vw, 53px);
+
+    line-height: 0.98;
+
+    letter-spacing: -1px;
+  }
+
+  .fs-heading-heart {
+    margin-left: 4px;
+
+    font-size: 0.55em;
+
+    transform: translateY(-7px);
+  }
+
+  .fs-divider {
+    width: 155px;
+
+    margin:
+      16px
+      auto
+      13px;
+  }
+
+  .fs-message {
+    font-size: 21px;
+
+    line-height: 1.2;
+  }
+
+  .fs-personal {
+    margin-top: 8px;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+  }
+
+  .fs-desktop-break {
+    display: none;
+  }
+
+  .fs-icons {
+    justify-content: center;
+
+    margin-top: 17px;
+
+    gap: 9px;
+  }
+
+  .fs-icons div {
+    width: 38px;
+    height: 38px;
+  }
+
+  .fs-icons .fs-icon-main {
+    width: 46px;
+    height: 46px;
+  }
+
+  .fs-icons div span {
+    font-size: 14px;
+  }
+
+  .fs-final-button {
+    margin:
+      18px
+      auto
+      0;
+
+    padding:
+      13px
+      22px;
+  }
+
+  .fs-footer {
+    bottom: 16px;
+
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 390px) {
+
+  .final-surprise {
+    padding-top: 72px;
+  }
+
+  .fs-header-anchor .fs-header {
+    font-size: 5.5px;
+
+    letter-spacing: 1.8px;
+  }
+
+  .fs-header-line {
+    width: 18px;
+  }
+
+  .fs-opening h1 {
+    font-size: 36px;
+  }
+
+  .fs-gift-area {
+    height: 175px;
+  }
+
+  .fs-icecream-slot {
+    min-height: 310px;
+
+    max-height: 43vh;
+  }
+
+  .fs-image-frame {
+    max-height: 40vh;
+  }
+
+  .fs-icecream-image {
+    max-height: 40vh;
+  }
+
+  .fs-content h2 {
+    font-size: 36px;
+  }
+
+  .fs-message {
+    font-size: 19px;
+  }
+
+  .fs-personal {
+    font-size: 9px;
+  }
+
+  .fs-icons {
+    margin-top: 12px;
+  }
+
+  .fs-final-button {
+    margin-top: 14px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 350px) {
+
+  .fs-opening h1 {
+    font-size: 33px;
+  }
+
+  .fs-icecream-slot {
+    min-height: 275px;
+  }
+
+  .fs-content h2 {
+    font-size: 33px;
+  }
+
+  .fs-message {
+    font-size: 18px;
+  }
+
+  .fs-footer {
+    font-size: 10px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fs-stars span,
+  .fs-gift,
+  .fs-gift-spark,
+  .fs-image-glow,
+  .fs-icecream-image {
+    animation: none;
+  }
+}

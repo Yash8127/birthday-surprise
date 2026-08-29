@@ -1,0 +1,940 @@
+/* =========================================
+   NAME REVEAL
+========================================= */
+
+.name-reveal {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 126, 195, 0.13),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 15% 80%,
+      rgba(164, 121, 255, 0.11),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(255, 160, 215, 0.08),
+      transparent 25%
+    ),
+    linear-gradient(
+      135deg,
+      #100915 0%,
+      #1b0d22 48%,
+      #0d0713 100%
+    );
+
+  color: white;
+}
+
+/* =========================================
+   BACKGROUND GLOWS
+========================================= */
+
+.name-bg-glow {
+  position: absolute;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  filter: blur(90px);
+}
+
+.name-bg-glow-one {
+  width: 330px;
+  height: 330px;
+
+  top: -150px;
+  left: -100px;
+
+  background: rgba(255, 110, 190, 0.08);
+
+  animation: nameGlowOne 10s ease-in-out infinite;
+}
+
+.name-bg-glow-two {
+  width: 300px;
+  height: 300px;
+
+  right: -100px;
+  bottom: -120px;
+
+  background: rgba(172, 125, 255, 0.09);
+
+  animation: nameGlowTwo 12s ease-in-out infinite;
+}
+
+.name-bg-glow-three {
+  width: 190px;
+  height: 190px;
+
+  right: 25%;
+  top: 10%;
+
+  background: rgba(255, 190, 220, 0.06);
+
+  animation: nameGlowThree 8s ease-in-out infinite;
+}
+
+@keyframes nameGlowOne {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(80px, 70px);
+  }
+}
+
+@keyframes nameGlowTwo {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(-80px, -60px);
+  }
+}
+
+@keyframes nameGlowThree {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translate(-30px, 35px);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   STARS
+========================================= */
+
+.name-stars {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.name-stars span {
+  position: absolute;
+
+  width: 2px;
+  height: 2px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  box-shadow:
+    0 0 6px rgba(255, 255, 255, 0.65),
+    0 0 14px rgba(255, 170, 220, 0.4);
+
+  animation:
+    nameStarTwinkle
+    ease-in-out
+    infinite;
+}
+
+@keyframes nameStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* =========================================
+   PARTICLES
+========================================= */
+
+.name-particles {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.name-particles span {
+  position: absolute;
+
+  color: rgba(255, 190, 225, 0.45);
+
+  font-family: serif;
+
+  font-size: 11px;
+
+  text-shadow:
+    0 0 10px rgba(255, 130, 200, 0.4);
+}
+
+/* =========================================
+   DECORATIONS
+========================================= */
+
+.name-decoration {
+  position: absolute;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  font-size: clamp(28px, 4vw, 52px);
+
+  filter:
+    drop-shadow(
+      0 8px 20px rgba(255, 110, 190, 0.2)
+    );
+}
+
+.name-decoration-one {
+  top: 13%;
+  left: 8%;
+}
+
+.name-decoration-two {
+  top: 17%;
+  right: 8%;
+}
+
+.name-decoration-three {
+  bottom: 15%;
+  left: 10%;
+
+  font-size: clamp(24px, 3vw, 40px);
+}
+
+.name-decoration-four {
+  right: 11%;
+  bottom: 12%;
+
+  font-size: clamp(25px, 3.5vw, 44px);
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.name-content {
+  position: relative;
+
+  z-index: 10;
+
+  width: min(850px, 92vw);
+
+  min-height: 500px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+}
+
+/* =========================================
+   STAGES
+========================================= */
+
+.name-stage {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================
+   WAITING
+========================================= */
+
+.tiny-spark {
+  margin-bottom: 10px;
+
+  color: #ffb5d8;
+
+  font-size: 30px;
+
+  text-shadow:
+    0 0 20px rgba(255, 120, 190, 0.7);
+}
+
+.name-small-text {
+  margin: 0;
+
+  font-family: "Caveat", cursive;
+
+  font-size: clamp(27px, 5vw, 42px);
+
+  color: rgba(255, 220, 238, 0.78);
+}
+
+/* =========================================
+   SECOND STAGE
+========================================= */
+
+.name-divider {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin: 20px 0;
+}
+
+.name-divider i {
+  width: 80px;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 175, 215, 0.4),
+      transparent
+    );
+}
+
+.name-divider span {
+  color: rgba(255, 175, 215, 0.7);
+
+  font-size: 12px;
+}
+
+.name-question {
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(27px, 5vw, 43px);
+
+  font-weight: 400;
+
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* =========================================
+   NAME STAGE
+========================================= */
+
+.name-introducing {
+  margin: 0 0 20px;
+
+  font-family: "Caveat", cursive;
+
+  font-size: 27px;
+
+  color: rgba(255, 195, 220, 0.72);
+}
+
+/* =========================================
+   NAME FRAME
+========================================= */
+
+.name-frame {
+  position: relative;
+
+  width: min(700px, 90vw);
+
+  height: 250px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.name-main-glow {
+  position: absolute;
+
+  width: 300px;
+  height: 150px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(255, 120, 195, 0.27),
+      transparent 70%
+    );
+
+  filter: blur(25px);
+
+  animation: mainNameGlow 5s ease-in-out infinite;
+}
+
+@keyframes mainNameGlow {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   NAME
+========================================= */
+
+.name-frame h1 {
+  position: relative;
+
+  z-index: 5;
+
+  margin: 0;
+
+  max-width: 90vw;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(55px, 11vw, 105px);
+
+  line-height: 1;
+
+  font-weight: 500;
+
+  letter-spacing: -3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ffb3d8,
+      #fff4fa,
+      #e5caff,
+      #ffb3d8
+    );
+
+  background-size: 250% auto;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  animation:
+    nameGradient 6s linear infinite;
+
+  filter:
+    drop-shadow(
+      0 0 20px rgba(255, 130, 200, 0.22)
+    );
+}
+
+@keyframes nameGradient {
+  to {
+    background-position: 250% center;
+  }
+}
+
+/* =========================================
+   RINGS
+========================================= */
+
+.name-ring {
+  position: absolute;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 180, 220, 0.11);
+
+  pointer-events: none;
+}
+
+.name-ring-one {
+  width: 300px;
+  height: 150px;
+
+  transform: rotate(15deg);
+}
+
+.name-ring-two {
+  width: 380px;
+  height: 180px;
+
+  transform: rotate(-20deg);
+
+  border-color: rgba(190, 160, 255, 0.09);
+}
+
+/* =========================================
+   SPARKLES
+========================================= */
+
+.name-sparkle {
+  position: absolute;
+
+  z-index: 7;
+
+  color: #ffd0e6;
+
+  text-shadow:
+    0 0 10px rgba(255, 130, 200, 0.8);
+
+  pointer-events: none;
+}
+
+.sparkle-one {
+  top: 22px;
+  left: 17%;
+}
+
+.sparkle-two {
+  top: 48px;
+  right: 13%;
+
+  color: #dec9ff;
+}
+
+.sparkle-three {
+  bottom: 30px;
+  left: 23%;
+
+  font-size: 13px;
+}
+
+.sparkle-four {
+  bottom: 18px;
+  right: 22%;
+
+  font-size: 14px;
+}
+
+/* =========================================
+   TODAY
+========================================= */
+
+.today-heart {
+  width: 75px;
+  height: 75px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 12px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 120, 190, 0.07);
+
+  box-shadow:
+    0 0 35px rgba(255, 120, 190, 0.12);
+}
+
+.today-heart span {
+  color: #ffafd5;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 58px;
+
+  line-height: 1;
+
+  text-shadow:
+    0 0 15px rgba(255, 120, 190, 0.65);
+}
+
+.today-label {
+  margin: 0;
+
+  font-size: 10px;
+
+  letter-spacing: 5px;
+
+  color: rgba(255, 210, 230, 0.55);
+}
+
+.today-divider {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin: 20px 0;
+}
+
+.today-divider i {
+  width: 70px;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 180, 220, 0.4),
+      transparent
+    );
+}
+
+.today-divider span {
+  font-size: 13px;
+}
+
+.today-message {
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: clamp(24px, 4vw, 34px);
+
+  line-height: 1.45;
+
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* =========================================
+   FINAL
+========================================= */
+
+.name-final {
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  margin: 0 auto;
+}
+
+.name-final-icon {
+  font-size: 60px;
+
+  margin-bottom: 12px;
+
+  filter:
+    drop-shadow(
+      0 10px 25px rgba(255, 120, 190, 0.2)
+    );
+}
+
+.name-final p {
+  margin: 0;
+
+  font-family: "Caveat", cursive;
+
+  font-size: 25px;
+
+  line-height: 1.35;
+
+  color: rgba(255, 215, 232, 0.65);
+}
+
+.name-continue {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 13px;
+
+  margin-top: 23px;
+
+  padding: 14px 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+
+  border-radius: 100px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 115, 184, 0.88),
+      rgba(192, 125, 255, 0.88)
+    );
+
+  color: white;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 12px 35px rgba(255, 105, 180, 0.2);
+
+  transition:
+    filter 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.name-continue:hover {
+  filter: brightness(1.08);
+
+  box-shadow:
+    0 16px 45px rgba(255, 105, 180, 0.3);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.name-footer {
+  position: absolute;
+
+  bottom: 25px;
+
+  left: 0;
+  right: 0;
+
+  text-align: center;
+
+  color: rgba(255, 210, 232, 0.25);
+
+  font-family: "Caveat", cursive;
+
+  font-size: 15px;
+
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .name-content {
+    width: 94vw;
+
+    min-height: 460px;
+  }
+
+  .name-decoration-one {
+    top: 10%;
+    left: 4%;
+  }
+
+  .name-decoration-two {
+    top: 12%;
+    right: 4%;
+  }
+
+  .name-decoration-three {
+    bottom: 14%;
+    left: 5%;
+  }
+
+  .name-decoration-four {
+    bottom: 11%;
+    right: 5%;
+  }
+
+  .name-small-text {
+    font-size: 29px;
+  }
+
+  .name-question {
+    font-size: 28px;
+
+    padding: 0 15px;
+  }
+
+  .name-introducing {
+    font-size: 23px;
+
+    margin-bottom: 10px;
+  }
+
+  .name-frame {
+    height: 190px;
+
+    width: 94vw;
+  }
+
+  .name-frame h1 {
+    font-size: clamp(42px, 14vw, 70px);
+
+    letter-spacing: -2px;
+  }
+
+  .name-ring-one {
+    width: 230px;
+    height: 120px;
+  }
+
+  .name-ring-two {
+    width: 290px;
+    height: 140px;
+  }
+
+  .sparkle-one {
+    left: 12%;
+    top: 15px;
+  }
+
+  .sparkle-two {
+    right: 8%;
+    top: 35px;
+  }
+
+  .sparkle-three {
+    left: 16%;
+    bottom: 20px;
+  }
+
+  .sparkle-four {
+    right: 15%;
+    bottom: 10px;
+  }
+
+  .today-heart {
+    width: 65px;
+    height: 65px;
+  }
+
+  .today-heart span {
+    font-size: 50px;
+  }
+
+  .today-label {
+    font-size: 8px;
+
+    letter-spacing: 3px;
+  }
+
+  .today-message {
+    font-size: 24px;
+  }
+
+  .name-final-icon {
+    font-size: 50px;
+  }
+
+  .name-final p {
+    font-size: 22px;
+  }
+
+  .name-footer {
+    bottom: 14px;
+
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .name-content {
+    min-height: 430px;
+  }
+
+  .name-frame {
+    height: 165px;
+  }
+
+  .name-frame h1 {
+    font-size: 39px;
+  }
+
+  .name-ring-one {
+    width: 205px;
+    height: 105px;
+  }
+
+  .name-ring-two {
+    width: 255px;
+    height: 125px;
+  }
+
+  .name-question {
+    font-size: 25px;
+  }
+
+  .name-decoration {
+    font-size: 25px;
+  }
+}
+/* =========================================
+   NAME REVEAL — KEEP NAME ABOVE ORBITS
+========================================= */
+
+.name-reveal {
+  position: relative;
+  isolation: isolate;
+}
+
+.name-reveal-orbit,
+.name-orbit,
+.name-orbits,
+.orbit,
+.orbit-line {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.name-reveal-content,
+.name-reveal-name,
+.name-reveal-title,
+.name-reveal-text {
+  position: relative;
+  z-index: 20;
+}
+
+/* The actual name must always stay clean */
+.name-reveal-name {
+  isolation: isolate;
+
+  display: inline-block;
+
+  position: relative;
+
+  z-index: 50;
+
+  background: transparent;
+
+  text-shadow:
+    0 0 18px rgba(255, 190, 225, 0.18);
+}
+
+/* Never let decorative animations become part
+   of the name's stacking context */
+.name-reveal-name::before,
+.name-reveal-name::after {
+  z-index: -1;
+  pointer-events: none;
+}

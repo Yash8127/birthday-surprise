@@ -1,0 +1,194 @@
+.birthday-app {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.placeholder-screen {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255, 130, 195, 0.1),
+      transparent 35%
+    ),
+    #0c0712;
+
+  color: white;
+}
+
+.placeholder-screen div {
+  animation: placeholderFloat 3s ease-in-out infinite;
+}
+
+.placeholder-screen span {
+  color: #ffafd4;
+
+  font-size: 45px;
+}
+
+.placeholder-screen h1 {
+  margin: 10px 0;
+
+  font-family: "Playfair Display", serif;
+
+  font-size: 40px;
+
+  font-weight: 500;
+}
+
+.placeholder-screen p {
+  color: rgba(255, 255, 255, 0.4);
+
+  font-family: "DM Sans", sans-serif;
+}
+
+@keyframes placeholderFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+/* =========================================================
+   GLOBAL MUSIC BUTTON
+========================================================= */
+
+.music-toggle {
+  position: fixed;
+
+  top: 20px;
+  right: 20px;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-width: 72px;
+
+  padding: 9px 13px;
+
+  border: 1px solid rgba(255, 188, 220, 0.28);
+
+  border-radius: 999px;
+
+  background: rgba(20, 10, 25, 0.65);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  color: rgba(255, 222, 239, 0.72);
+
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 9px;
+
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.2);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+
+  background: rgba(255, 130, 195, 0.12);
+
+  border-color:
+    rgba(255, 188, 220, 0.5);
+}
+
+.music-toggle:active {
+  transform: scale(0.95);
+}
+
+.music-icon {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 18px;
+  height: 18px;
+
+  color: #f4a3ca;
+
+  font-size: 16px;
+}
+
+.music-label {
+  white-space: nowrap;
+}
+
+.music-playing .music-icon {
+  animation:
+    musicPulse
+    1.2s
+    ease-in-out
+    infinite;
+}
+
+@keyframes musicPulse {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(5deg);
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .music-toggle {
+    top: 13px;
+    right: 13px;
+
+    min-width: 42px;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    border-radius: 50%;
+  }
+
+  .music-label {
+    display: none;
+  }
+
+  .music-icon {
+    font-size: 17px;
+  }
+}
