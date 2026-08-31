@@ -1,16 +1,49 @@
-# React + Vite
+# 💗 Pooji — Interactive Birthday Surprise
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> A cinematic, interactive birthday experience built with React — created to feel like a journey rather than a simple birthday webpage.
 
-Currently, two official plugins are available:
+🌐 **Live Demo:** https://birthday-surprise-sigma-sooty.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ About The Project
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This project is a personalized interactive birthday experience created using **React, JavaScript, CSS, and Vite**.
 
-## Expanding the Oxlint configuration
+Instead of showing a simple birthday message, the website takes the visitor through a sequence of interactive scenes.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The experience combines:
+
+- 🎬 Cinematic transitions
+- ✨ CSS animations
+- 💌 Personal messages
+- 📸 Memory photographs
+- 🎵 Background music
+- 🎁 Interactive surprises
+- 🎂 Birthday celebration
+- 📱 Responsive design
+
+The goal was to combine **frontend development, UI/UX design, animation, multimedia, and storytelling** into one complete experience.
+
+---
+
+# 🎬 Experience Flow
+
+The website follows a story-driven sequence:
+
+```text
+01 ✦ INTRO
+       ↓
+02 💻 SECRET SYSTEM
+       ↓
+03 ✨ NAME REVEAL
+       ↓
+04 🎂 MAKE A WISH
+       ↓
+05 💌 PERSONAL LETTER
+       ↓
+06 📸 MEMORY GALLERY
+       ↓
+07 🎁 FINAL SURPRISE
+       ↓
+08 🎉 HAPPY BIRTHDAY
