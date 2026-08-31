@@ -2,7 +2,7 @@
 
 > A cinematic, interactive birthday experience built with React — created to feel like a journey rather than a simple birthday webpage.
 
-🌐 **Live Demo:** https://birthday-surprise-sigma-sooty.vercel.app/
+🌐 **Live Demo:** https://pooji-surprise.vercel.app/
 
 ---
 
